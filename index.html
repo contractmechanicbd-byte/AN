@@ -1,134 +1,17 @@
-<!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AN — Login & Registration</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--green:#159b62;--dark:#087848;--bg:#f4faf6;--ink:#183126;--muted:#687b70}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
-.wrap{width:100%;max-width:440px}.brand{font-size:42px;font-weight:800;letter-spacing:-2px;color:var(--green);text-align:center;margin:0 0 5px}.tag{text-align:center;color:var(--muted);margin:0 0 24px}
-.card{background:#fff;border:1px solid #e1eee6;border-radius:22px;padding:22px;box-shadow:0 12px 35px #12321a0d}
-.tabs{display:flex;background:#edf6f0;border-radius:12px;padding:4px;gap:4px;margin-bottom:20px}.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;font-size:15px;color:var(--muted);font-weight:650}.tabs button.active{background:#fff;color:var(--dark);box-shadow:0 1px 5px #00000012}
-label{display:block;font-size:13px;font-weight:650;margin:14px 0 7px}input{width:100%;border:1px solid #d5e4da;border-radius:11px;padding:14px;font-size:16px;outline:none;background:#fff;color:var(--ink)}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #159b6218}
-.primary{width:100%;border:0;border-radius:11px;background:var(--green);color:white;font-weight:700;font-size:16px;padding:14px;margin-top:20px}.primary:disabled{opacity:.6}
-.note{font-size:13px;line-height:1.5;color:var(--muted);margin:14px 0 0}.status{margin-top:14px;padding:12px;border-radius:10px;font-size:14px;line-height:1.5;display:none}.status.show{display:block}.status.ok{background:#e9f8ef;color:#12653d}.status.err{background:#fff0ef;color:#a02b24}
-.hidden{display:none}.userbox{text-align:center}.userbox h2{margin:5px 0}.logout{background:#edf6f0;color:var(--dark);border:0;border-radius:10px;padding:12px 18px;font-weight:700;margin-top:18px}
-.foot{text-align:center;color:#819187;font-size:12px;margin-top:18px}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <h1 class="brand">AN</h1>
-  <p class="tag">Connect with the world</p>
-  <section class="card" id="authCard">
-    <div class="tabs">
-      <button id="loginTab" class="active" type="button">লগইন</button>
-      <button id="signupTab" type="button">নতুন অ্যাকাউন্ট</button>
-    </div>
-    <form id="authForm">
-      <div id="nameWrap" class="hidden">
-        <label for="fullName">আপনার নাম</label>
-        <input id="fullName" type="text" autocomplete="name" placeholder="পুরো নাম">
-      </div>
-      <label for="email">ইমেইল</label>
-      <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
-      <label for="password">পাসওয়ার্ড</label>
-      <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর" required>
-      <button class="primary" id="submitBtn" type="submit">লগইন করুন</button>
-    </form>
-    <div id="status" class="status" role="status"></div>
-    <p class="note" id="helpText">আপনার AN অ্যাকাউন্টে প্রবেশ করুন।</p>
-  </section>
-  <section class="card hidden userbox" id="userCard">
-    <h2>স্বাগতম AN-এ!</h2>
-    <p id="userEmail"></p>
-    <p class="note">আপনার অ্যাকাউন্টে সফলভাবে লগইন হয়েছে। এটি এখনো প্রাথমিক সংস্করণ।</p>
-    <button class="logout" id="logoutBtn" type="button">লগআউট</button>
-  </section>
-  <p class="foot">AN • A place to connect</p>
-</main>
-<script>
-const SUPABASE_URL = "https://hzozzcoqgugsxdozpwzb.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_K8jDGdT-iu0yG8LJbiUqng_xqlGB5kL";
-const { createClient } = supabase;
-const client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+AN
+Connect with the world
+English
+AN
+Connect with people around the world
+Share your stories, photos, and moments.
+Log in
+Create account
+Email
 
-let mode = "login";
-const loginTab = document.getElementById("loginTab");
-const signupTab = document.getElementById("signupTab");
-const nameWrap = document.getElementById("nameWrap");
-const submitBtn = document.getElementById("submitBtn");
-const statusBox = document.getElementById("status");
-const helpText = document.getElementById("helpText");
-const authCard = document.getElementById("authCard");
-const userCard = document.getElementById("userCard");
+Password
 
-function message(text, type="ok") {
-  statusBox.textContent = text;
-  statusBox.className = "status show " + type;
-}
-function setMode(next) {
-  mode = next;
-  const signup = mode === "signup";
-  loginTab.classList.toggle("active", !signup);
-  signupTab.classList.toggle("active", signup);
-  nameWrap.classList.toggle("hidden", !signup);
-  document.getElementById("password").autocomplete = signup ? "new-password" : "current-password";
-  submitBtn.textContent = signup ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন করুন";
-  helpText.textContent = signup ? "ইমেইল দিয়ে AN-এ নতুন অ্যাকাউন্ট খুলুন।" : "আপনার AN অ্যাকাউন্টে প্রবেশ করুন।";
-  statusBox.className = "status";
-}
-loginTab.addEventListener("click",()=>setMode("login"));
-signupTab.addEventListener("click",()=>setMode("signup"));
+Log in
 
-async function showSession(session) {
-  if (session?.user) {
-    authCard.classList.add("hidden");
-    userCard.classList.remove("hidden");
-    document.getElementById("userEmail").textContent = session.user.email || "অ্যাকাউন্টে লগইন হয়েছে";
-  } else {
-    userCard.classList.add("hidden");
-    authCard.classList.remove("hidden");
-  }
-}
-document.getElementById("authForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  submitBtn.disabled = true;
-  submitBtn.textContent = "অপেক্ষা করুন...";
-  statusBox.className = "status";
-  try {
-    if (mode === "signup") {
-      const fullName = document.getElementById("fullName").value.trim();
-      if (!fullName) throw new Error("আপনার নাম লিখুন।");
-      const { data, error } = await client.auth.signUp({
-        email, password, options: { data: { full_name: fullName } }
-      });
-      if (error) throw error;
-      if (data.session) await showSession(data.session);
-      else message("রেজিস্ট্রেশন অনুরোধ সফল হয়েছে। আপনার ইমেইল ইনবক্সে Supabase-এর confirmation email দেখুন এবং ইমেইল নিশ্চিত করুন।", "ok");
-    } else {
-      const { data, error } = await client.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      await showSession(data.session);
-    }
-  } catch (err) {
-    message(err.message || "সমস্যা হয়েছে। আবার চেষ্টা করুন।", "err");
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = mode === "signup" ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন করুন";
-  }
-});
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  const { error } = await client.auth.signOut();
-  if (error) message(error.message, "err");
-  else await showSession(null);
-});
-client.auth.getSession().then(({data})=>showSession(data.session));
-client.auth.onAuthStateChange((_event, session)=>showSession(session));
-</script>
-</body>
-</html>
+You may receive an email confirmation message when you create an account.
+
+© AN · Connect with the world
