@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AN — Connect with the world</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#e5fff1,#f7fffb,#d2f5e2);
+ color:#174a35;display:flex;align-items:center;
+ justify-content:center;overflow-x:hidden;padding:20px
+}
+.bg{
+ position:fixed;border-radius:50%;filter:blur(3px);
+ opacity:.55;z-index:-1
+}
+.b1{width:300px;height:300px;background:#74e6ad;top:-80px;left:-80px}
+.b2{width:350px;height:350px;background:#a3e9d1;bottom:-120px;right:-100px}
+.b3{width:180px;height:180px;background:#c5f4a5;top:40%;right:10%}
+.container{
+ width:100%;max-width:430px;padding:35px 28px;
+ background:rgba(255,255,255,.48);
+ border:1px solid rgba(255,255,255,.85);
+ border-radius:30px;
+ box-shadow:0 20px 60px rgba(30,120,75,.16);
+ backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+}
+.logo{text-align:center;font-size:58px;font-weight:900;
+ color:#159b62;letter-spacing:-4px;text-shadow:0 5px 20px #a9e9c7}
+.tag{text-align:center;color:#54806a;margin:5px 0 28px}
+h2{text-align:center;margin:0 0 22px;font-size:25px}
+input{
+ width:100%;padding:16px;margin:8px 0;
+ border:1px solid rgba(255,255,255,.9);
+ border-radius:14px;background:rgba(255,255,255,.65);
+ outline:none;font-size:15px;color:#174a35;
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.025)
+}
+input:focus{border-color:#36bd7b;box-shadow:0 0 0 3px #36bd7b22}
+button{
+ width:100%;padding:15px;border:0;border-radius:14px;
+ background:linear-gradient(135deg,#20b875,#07834c);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;margin-top:12px;
+ box-shadow:0 8px 20px #159b6240
+}
+button:active{transform:scale(.98)}
+.switch{text-align:center;margin-top:22px;color:#547565;font-size:14px}
+.switch a{color:#07834c;font-weight:bold;cursor:pointer}
+#status{text-align:center;font-size:13px;margin-top:15px;color:#087848}
+.hidden{display:none}
+.footer{text-align:center;margin-top:25px;font-size:12px;color:#72917e}
+</style>
+</head>
+<body>
+<div class="bg b1"></div><div class="bg b2"></div><div class="bg b3"></div>
+
+<div class="container">
+ <div class="logo">AN</div>
+ <div class="tag">Connect with the world</div>
+
+ <section id="login">
+  <h2>Welcome Back</h2>
+  <input id="loginEmail" type="email" placeholder="Email address">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="login()">Log In</button>
+  <div class="switch">New to AN? <a onclick="showSignup()">Create Account</a></div>
+ </section>
+
+ <section id="signup" class="hidden">
+  <h2>Join AN Today</h2>
+  <input id="fullName" placeholder="Full name">
+  <input id="signupEmail" type="email" placeholder="Email address">
+  <input id="signupPassword" type="password" placeholder="Create password">
+  <button onclick="signup()">Create Account</button>
+  <div class="switch">Already have an account? <a onclick="showLogin()">Log In</a></div>
+ </section>
+
+ <div id="status"></div>
+ <div class="footer">AN © 2026 · Connect with everyone</div>
+</div>
+
+<script>
+const db=window.supabase.createClient(
+ "https://hzozzcoqgugsxdozpwzb.supabase.co",
+ "sb_publishable_K8jDGdT-iu0yG8LJbiUqng_xqlGB5k"
+);
+function showSignup(){
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("signup").classList.remove("hidden");
+ document.getElementById("status").textContent="";
+}
+function showLogin(){
+ document.getElementById("signup").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("status").textContent="";
+}
+async function signup(){
+ const name=document.getElementById("fullName").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ const status=document.getElementById("status");
+ if(!name||!email||password.length<6){
+  status.textContent="Enter your name, email and password (at least 6 characters).";return;
+ }
+ status.textContent="Creating your account...";
+ const {error}=await db.auth.signUp({
+  email,password,options:{data:{full_name:name}}
+ });
+ status.textContent=error?error.message:
+ "Registration successful! Check your email to confirm your account.";
+}
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const status=document.getElementById("status");
+ if(!email||!password){status.textContent="Enter your email and password.";return;}
+ status.textContent="Logging in...";
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){status.textContent=error.message;return;}
+ status.textContent="Login successful! Opening AN...";
+ location.href=location.pathname+"?home=1";
+}
+</script>
+</body>
+</html>
