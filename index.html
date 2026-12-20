@@ -3,193 +3,233 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08794e">
-<title>Mechanic Arif | Connect with the World</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanic Arif | Official Website</title>
+
 <style>
-:root{--g:#078b55;--d:#075c3b;--bg:#f0f8f3;--glass:rgba(255,255,255,.72)}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#173b2b;background:radial-gradient(circle at 10% 10%,#d2f5df,transparent 35%),radial-gradient(circle at 90% 30%,#dceeff,transparent 35%),#f5faf7;min-height:100vh}
-header{position:sticky;top:0;z-index:20;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;background:#ffffffa8;backdrop-filter:blur(24px);border-bottom:1px solid #fff;box-shadow:0 8px 30px #17452b12}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;color:var(--d)}
-.flag{height:23px;width:35px;border-radius:5px;background:#006a4e;display:grid;place-items:center}
-.flag:after{content:"";width:12px;height:12px;border-radius:50%;background:#f42a41}
-button{border:0;border-radius:15px;padding:12px 18px;background:var(--g);color:white;font-weight:bold;cursor:pointer;transition:.25s}
-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #078b5530}
-.glass{background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffffd9;box-shadow:0 15px 40px #164d3010;border-radius:25px}
-.hero{max-width:950px;margin:28px auto 20px;padding:42px 18px;text-align:center;color:white;background:linear-gradient(130deg,#075c3b,#0caf70);border-radius:30px;box-shadow:0 22px 55px #08794e30;animation:appear .7s}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 12px}
-.hero p{margin:8px 0;opacity:.94}
-.wrap{max-width:740px;margin:auto;padding:0 14px 60px}
-.card{padding:20px;margin:17px 0;animation:appear .5s}
-h3{margin:0 0 15px}
-input,textarea{width:100%;border:1px solid #dcebe1;border-radius:14px;padding:14px;margin:6px 0;background:#ffffffc9;font:inherit;outline:none}
-textarea{min-height:100px;resize:vertical}
-input:focus,textarea:focus{border-color:var(--g)}
-.hidden{display:none!important}
-.secondary{background:#e5f5eb;color:#08794e}
-.posttop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.avatar{width:45px;height:45px;border-radius:50%;background:#d8f2e3;display:grid;place-items:center;font-size:23px}
-small{color:#71867a}
-.posttext{white-space:pre-wrap;line-height:1.65}
-.media{width:100%;max-height:520px;object-fit:contain;border-radius:16px;margin-top:14px;background:#edf5ef}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.actions button{background:#e4f4e9;color:#08794e}
-.actions button.liked{background:#bdf0d0}
-.comment{padding:11px;background:#eff7f1;border-radius:13px;margin:9px 0;font-size:14px}
-.comment strong{color:#08794e}
-#notice{text-align:center;color:#a34;padding:8px}
-footer{text-align:center;padding:30px;color:#708679}
-@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){header{padding:12px}.brand{font-size:17px}.hero{margin:17px 12px;padding:30px 15px}.card{padding:16px;border-radius:20px}}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+ background:linear-gradient(135deg,#071b36,#063e59,#087b78);
+ color:white;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+body:before,body:after{
+ content:"";
+ position:fixed;
+ width:280px;height:280px;
+ border-radius:50%;
+ filter:blur(90px);
+ z-index:-1;
+ animation:float 8s infinite alternate;
+}
+body:before{background:#00d5ff;top:5%;left:-80px}
+body:after{background:#00e6a0;bottom:5%;right:-80px}
+@keyframes float{
+ to{transform:translate(80px,60px) scale(1.3)}
+}
+header{
+ position:sticky;top:10px;z-index:10;
+ margin:10px auto;width:94%;
+ padding:15px 20px;
+ border:1px solid #ffffff40;
+ border-radius:20px;
+ background:#ffffff18;
+ backdrop-filter:blur(20px);
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;
+}
+.logo{
+ font-size:22px;font-weight:bold;
+ background:linear-gradient(90deg,#fff,#00f5c4);
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+ to{filter:drop-shadow(0 0 10px #00ffcb)}
+}
+nav a{
+ color:white;text-decoration:none;
+ margin-left:15px;font-size:14px;
+}
+nav a:hover{color:#00ffcb}
+.hero{
+ width:92%;max-width:1000px;
+ margin:45px auto 25px;
+ padding:35px 20px;
+ text-align:center;
+ border-radius:30px;
+ border:1px solid #ffffff45;
+ background:#ffffff15;
+ backdrop-filter:blur(22px);
+ box-shadow:0 15px 45px #0004;
+ animation:appear 1s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.flag{
+ font-size:30px;margin-bottom:15px;
+}
+.profile{
+ width:125px;height:125px;
+ border-radius:50%;
+ border:4px solid #00eac0;
+ object-fit:cover;
+ box-shadow:0 0 25px #00eac0;
+ margin-bottom:20px;
+}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero h1 span{color:#00f5c4}
+.hero p{color:#d5f7f4;line-height:1.8}
+.btn{
+ display:inline-block;margin:20px 5px 0;
+ padding:13px 24px;border-radius:30px;
+ background:linear-gradient(90deg,#00bd9d,#00a9e8);
+ color:white;text-decoration:none;
+ font-weight:bold;
+ transition:.3s;
+}
+.btn:hover{transform:scale(1.07);box-shadow:0 0 20px #00eac0}
+section{
+ width:92%;max-width:1000px;
+ margin:25px auto;
+ padding:28px 22px;
+ border-radius:25px;
+ border:1px solid #ffffff40;
+ background:#ffffff15;
+ backdrop-filter:blur(20px);
+}
+section h2{text-align:center;margin-bottom:22px;color:#00f5c4}
+.about{text-align:center;line-height:1.9;color:#e2f7f5}
+.services{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:15px;
+}
+.service{
+ padding:24px 15px;
+ text-align:center;
+ border-radius:20px;
+ background:#ffffff17;
+ border:1px solid #ffffff35;
+ transition:.4s;
+}
+.service:hover{
+ transform:translateY(-8px);
+ background:#00bd9d30;
+}
+.service .icon{font-size:35px;margin-bottom:12px}
+.service h3{margin-bottom:8px}
+.service p{font-size:14px;color:#d5e9ed;line-height:1.6}
+.contact{text-align:center;line-height:2}
+footer{
+ text-align:center;padding:25px;
+ color:#c7e9e8;font-size:13px;
+}
+@media(max-width:600px){
+ header{flex-direction:column}
+ nav a{margin:0 7px;font-size:12px}
+ .hero h1{font-size:27px}
+ .hero{padding:28px 15px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="brand"><span class="flag"></span> Mechanic Arif</div>
- <button class="secondary" onclick="toggleAdmin()">⚙ Admin</button>
+ <div class="logo">🇧🇩 Mechanic Arif</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+ </nav>
 </header>
 
-<section class="hero">
- <h1>Mechanic Arif</h1>
- <p>🔧 Heavy Equipment • Truck • Machinery</p>
- <p>Connect with the world 🌍</p>
- <p>🇧🇩 Bangladesh</p>
+<div class="hero" id="home">
+ <div class="flag">🇧🇩</div>
+ <img class="profile"
+ src="https://placehold.co/300x300/063e59/ffffff?text=ARIF"
+ alt="Mechanic Arif">
+ <h1>Hello, I'm <span>Ariful Islam</span></h1>
+ <p>Heavy Equipment & Truck Mechanic</p>
+ <p>Professional Mechanical Work | Saudi Arabia</p>
+ <a class="btn" href="#about">Explore More</a>
+ <a class="btn" href="https://wa.me/966597914647">WhatsApp</a>
+</div>
+
+<section id="about">
+ <h2>About Me</h2>
+ <div class="about">
+  Welcome to my official website.
+  I am Ariful Islam, a Heavy Equipment and
+  Truck Mechanic based in Saudi Arabia.
+  <br>
+  This website is about my mechanical work,
+  experience, services and professional journey.
+ </div>
 </section>
 
-<main class="wrap">
- <section class="glass card hidden" id="admin">
-  <h3>Admin Login</h3>
-  <div id="loginBox">
-   <input id="email" type="email" placeholder="Admin email">
-   <input id="password" type="password" placeholder="Password">
-   <button onclick="login()">Login</button>
+<section id="services">
+ <h2>My Services</h2>
+ <div class="services">
+
+  <div class="service">
+   <div class="icon">🚜</div>
+   <h3>Heavy Equipment</h3>
+   <p>Heavy machinery maintenance and repair.</p>
   </div>
-  <div id="postBox" class="hidden">
-   <h3>✍️ Create a Post</h3>
-   <textarea id="content" placeholder="Write your post..."></textarea>
-   <input type="file" id="file" accept="image/*,video/*">
-   <button onclick="publish()">Publish Post</button>
-   <button class="secondary" onclick="logout()">Logout</button>
+
+  <div class="service">
+   <div class="icon">🚛</div>
+   <h3>Truck Repair</h3>
+   <p>Truck mechanical inspection and repair.</p>
   </div>
-  <p id="adminMessage"></p>
- </section>
 
- <div id="notice"></div>
- <section id="feed"><div class="glass card">Loading posts...</div></section>
-</main>
+  <div class="service">
+   <div class="icon">⚙️</div>
+   <h3>Engine Repair</h3>
+   <p>Diesel engine troubleshooting and maintenance.</p>
+  </div>
 
-<footer>🇧🇩 Mechanic Arif · Heavy Equipment & Machinery</footer>
+  <div class="service">
+   <div class="icon">🔧</div>
+   <h3>Hydraulic System</h3>
+   <p>Hydraulic system inspection and repair.</p>
+  </div>
 
-<script>
-const SUPABASE_URL="https://hzozzcoqgugsxdozpwzb.supabase.co";
-const sb_publishable_K8jDGdT-iu0yG8LJbiUqng_xqlGB5kL
-const ADMIN_EMAIL="contractmechanicbd@gmail.com";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let user=null;
-let visitor=localStorage.getItem("arifVisitor");
-if(!visitor){visitor="v_"+crypto.randomUUID();localStorage.setItem("arifVisitor",visitor);}
+ </div>
+</section>
 
-const $=id=>document.getElementById(id);
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+<section id="contact">
+ <h2>Contact Me</h2>
+ <div class="contact">
+  <p>📍 Location: Saudi Arabia</p>
+  <p>📧 Email: contractmechanicbd@gmail.com</p>
+  <p>📱 WhatsApp: +966 597914647</p>
+  <a class="btn" href="https://wa.me/966597914647">
+   Contact on WhatsApp
+  </a>
+  <a class="btn" href="mailto:contractmechanicbd@gmail.com">
+   Send Email
+  </a>
+ </div>
+</section>
 
-function toggleAdmin(){$("admin").classList.toggle("hidden")}
-function updateAdmin(){
- const yes=user&&user.email?.toLowerCase()===ADMIN_EMAIL;
- $("loginBox").classList.toggle("hidden",!!yes);
- $("postBox").classList.toggle("hidden",!yes);
- $("adminMessage").textContent=yes?"Welcome, Mechanic Arif!":"Only Mechanic Arif can publish posts.";
-}
-async function login(){
- const email=$("email").value.trim(),password=$("password").value;
- if(email.toLowerCase()!==ADMIN_EMAIL){alert("Unauthorized account");return;}
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){alert(error.message);return;}
- user=data.user;updateAdmin();
-}
-async function logout(){await db.auth.signOut();user=null;updateAdmin()}
+<footer>
+ © 2026 Mechanic Arif | All Rights Reserved
+ <br>Made with ❤️
+</footer>
 
-async function publish(){
- if(!user||user.email?.toLowerCase()!==ADMIN_EMAIL){alert("Admin login required");return;}
- const content=$("content").value.trim(),file=$("file").files[0];
- if(!content&&!file){alert("Write something or select media");return;}
- try{
-  let media_url=null,media_type=null;
-  if(file){
-   const path="posts/"+user.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const {error}=await db.storage.from("an-media").upload(path,file);
-   if(error)throw error;
-   media_url=db.storage.from("an-media").getPublicUrl(path).data.publicUrl;
-   media_type=file.type.startsWith("video/")?"video":"image";
-  }
-  const {error}=await db.from("public_posts").insert({content,media_url,media_type});
-  if(error)throw error;
-  $("content").value="";$("file").value="";
-  alert("Post published successfully!");
-  loadPosts();
- }catch(e){alert("Error: "+e.message)}
-}
-
-async function loadPosts(){
- const feed=$("feed");
- const {data:posts,error}=await db.from("public_posts").select("*").order("created_at",{ascending:false});
- if(error){feed.innerHTML='<div class="glass card">Error: '+safe(error.message)+'</div>';return;}
- if(!posts.length){feed.innerHTML='<div class="glass card" style="text-align:center">Welcome! No posts yet.</div>';return;}
- feed.innerHTML="";
- for(const p of posts){
-  const [lr,cr,mr]=await Promise.all([
-   db.from("public_likes").select("id",{count:"exact",head:true}).eq("post_id",p.id),
-   db.from("public_comments").select("*").eq("post_id",p.id).order("created_at"),
-   db.from("public_likes").select("id").eq("post_id",p.id).eq("visitor_id",visitor).maybeSingle()
-  ]);
-  if(lr.error||cr.error||mr.error){$("notice").textContent="Some interactions could not be loaded.";continue;}
-  const media=p.media_url?(p.media_type==="video"
-   ?'<video class="media" controls playsinline src="'+safe(p.media_url)+'"></video>'
-   :'<img class="media" src="'+safe(p.media_url)+'" alt="Post">'):"";
-  const comments=(cr.data||[]).map(c=>'<div class="comment"><strong>'+safe(c.user_name)+'</strong><br>'+safe(c.content)+'</div>').join("");
-  const el=document.createElement("article");
-  el.className="glass card";
-  el.innerHTML=`
-   <div class="posttop"><div class="avatar">🔧</div><div><strong>Mechanic Arif 🇧🇩</strong><br><small>${new Date(p.created_at).toLocaleString()}</small></div></div>
-   <div class="posttext">${safe(p.content)}</div>${media}
-   <div class="actions"><button class="${mr.data?'liked':''}" data-like="${p.id}">${mr.data?'♥ Liked':'♡ Like'} · ${lr.count||0}</button><button class="secondary" data-focus="${p.id}">💬 Comment</button></div>
-   <div>${comments}</div>
-   <input id="name${p.id}" maxlength="40" placeholder="Your name">
-   <input id="comment${p.id}" maxlength="1000" placeholder="Write a comment...">
-   <button data-send="${p.id}">Send Comment</button>`;
-  feed.appendChild(el);
- }
- feed.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>like(b.dataset.like));
- feed.querySelectorAll("[data-send]").forEach(b=>b.onclick=()=>comment(b.dataset.send));
- feed.querySelectorAll("[data-focus]").forEach(b=>b.onclick=()=>$("comment"+b.dataset.focus).focus());
-}
-
-async function like(id){
- const {data,error}=await db.from("public_likes").select("id").eq("post_id",id).eq("visitor_id",visitor).maybeSingle();
- if(error){alert(error.message);return;}
- const result=data
-  ?await db.from("public_likes").delete().eq("id",data.id)
-  :await db.from("public_likes").insert({post_id:id,visitor_id:visitor});
- if(result.error){alert(result.error.message);return;}
- loadPosts();
-}
-async function comment(id){
- const name=$("name"+id).value.trim(),content=$("comment"+id).value.trim();
- if(!name||!content){alert("Enter your name and comment");return;}
- const {error}=await db.from("public_comments").insert({post_id:id,visitor_id:visitor,user_name:name,content});
- if(error){alert(error.message);return;}
- loadPosts();
-}
-db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;updateAdmin()});
-async function start(){
- const {data}=await db.auth.getSession();
- user=data.session?.user||null;
- updateAdmin();
- loadPosts();
-}
-start();
-</script>
 </body>
 </html>
