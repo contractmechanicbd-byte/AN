@@ -2,239 +2,454 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mechanic Arif</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanic Arif Official</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f5f2;color:#17251d;font-family:Arial,sans-serif}
-header{height:65px;background:white;display:flex;align-items:center;padding:12px 16px;gap:12px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:5}
-.logo{background:#087b48;color:white;border-radius:13px;padding:10px;font-size:23px}
-header h2{font-size:19px;margin:0}
-header small{color:#77847c}
-button{border:0;border-radius:10px;padding:11px 15px;background:#087b48;color:white;font-weight:bold;cursor:pointer}
-button.gray{background:#e8f0ea;color:#087b48}
-button.red{background:#b52e38}
-input,textarea{width:100%;padding:12px;border:1px solid #dce5df;border-radius:10px;margin:7px 0 12px;font:inherit}
-textarea{min-height:100px}
-.container{max-width:760px;margin:auto}
-.cover{height:220px;background:linear-gradient(130deg,#064e32,#18a568);background-size:cover;background-position:center;display:grid;place-items:center;color:white;text-align:center}
-.cover h1{font-size:30px;text-shadow:0 2px 8px #0005}
-.profile{background:white;margin:0 12px 14px;padding:18px;border-radius:0 0 18px 18px;box-shadow:0 3px 15px #0001}
-.avatar{height:90px;width:90px;border-radius:50%;border:4px solid white;background:#087b48;color:white;display:grid;place-items:center;font-size:26px;font-weight:bold;margin-top:-60px;position:relative;background-size:cover;background-position:center}
-.profile h2{margin:10px 0 4px}
-.muted{color:#718078;font-size:14px;line-height:1.6}
-.tag{display:inline-block;background:#e7f5ec;color:#087b48;border-radius:20px;padding:7px 11px;font-size:12px;margin:3px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.card,.post{background:white;margin:12px;padding:17px;border-radius:16px;box-shadow:0 3px 14px #00000008}
-.card h3{margin:0 0 12px}
-.hidden{display:none!important}
-.posthead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.mini{width:38px;height:38px;border-radius:50%;background:#087b48;color:white;display:grid;place-items:center}
-.posthead small{display:block;color:#88938d;margin-top:4px}
-.postcontent{white-space:pre-wrap;line-height:1.6}
-.media{width:100%;max-height:500px;object-fit:contain;background:#111;border-radius:10px;margin-top:10px}
-.postactions{display:flex;gap:8px;margin-top:12px}
-.status{font-size:13px;color:#087b48}
-footer{text-align:center;padding:25px;color:#78847d;font-size:12px}
-@media(min-width:700px){.profile{margin-left:0;margin-right:0}.cover{height:270px}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#f3f7f5;
+color:#17231f;
+}
+header{
+background:#087f5b;
+color:white;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{font-size:22px;font-weight:bold}
+button{
+border:none;
+padding:11px 17px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+.edit-btn{background:white;color:#087f5b}
+.container{
+max-width:1000px;
+margin:25px auto;
+padding:12px;
+}
+.profile{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 3px 15px #0001;
+}
+.cover{
+height:240px;
+background:linear-gradient(120deg,#064e3b,#10a36f);
+position:relative;
+}
+.cover img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.profile-info{
+padding:20px;
+display:flex;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+}
+.avatar{
+width:115px;
+height:115px;
+border-radius:50%;
+border:5px solid white;
+object-fit:cover;
+margin-top:-65px;
+background:#ddd;
+}
+.name h1{font-size:27px}
+.name p{color:#777;margin-top:7px}
+.content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+margin-top:20px;
+}
+.card{
+background:white;
+padding:22px;
+border-radius:13px;
+box-shadow:0 3px 15px #0001;
+}
+.card h2{
+font-size:19px;
+margin-bottom:15px;
+color:#087f5b;
+}
+.social-list{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.social-list a{
+text-decoration:none;
+color:#087f5b;
+background:#eaf6f0;
+padding:13px;
+border-radius:9px;
+font-weight:bold;
+overflow-wrap:anywhere;
+}
+.location{
+color:#555;
+line-height:1.7;
+}
+.editor{
+display:none;
+background:white;
+padding:22px;
+margin-top:20px;
+border-radius:13px;
+box-shadow:0 3px 15px #0001;
+}
+.editor h2{color:#087f5b;margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{
+display:block;
+font-weight:bold;
+margin-bottom:7px;
+}
+.field input{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+.save{
+background:#087f5b;
+color:white;
+}
+.close{
+background:#ddd;
+color:#333;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#888;
+}
+@media(max-width:650px){
+.content{grid-template-columns:1fr}
+.cover{height:170px}
+.profile-info{gap:12px}
+.name h1{font-size:22px}
+.avatar{width:90px;height:90px}
+.social-list{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">🇧🇩</div>
-<div><h2>Mechanic Arif</h2><small>Official Website</small></div>
-<div style="margin-left:auto"><button class="gray" onclick="toggleLogin()">Admin Login</button></div>
+<div class="logo">BD MECHANIC ARIF</div>
+<button class="edit-btn" onclick="openEditor()">Edit Website</button>
 </header>
 
 <div class="container">
-<div class="cover" id="cover"><h1>MECHANIC ARIF 🇧🇩</h1></div>
 
-<div class="profile">
-<div class="avatar" id="avatar">AR</div>
-<h2 id="profileName">Ariful Islam 🇧🇩</h2>
-<p class="muted">Heavy Equipment & Truck Mechanic<br>Saudi Arabia</p>
-<span class="tag">Heavy Equipment</span>
-<span class="tag">Truck Mechanic</span>
-<span class="tag">Diesel Engine</span>
-<span class="tag">Hydraulic System</span>
-<div class="actions">
-<a href="https://wa.me/966597914647"><button>WhatsApp</button></a>
-<a href="mailto:contractmechanicbd@gmail.com"><button class="gray">Email</button></a>
+<section class="profile">
+
+<div class="cover">
+<img id="coverPhoto"
+src="https://placehold.co/1000x300/087f5b/ffffff?text=MECHANIC+ARIF">
 </div>
+
+<div class="profile-info">
+
+<img id="profilePhoto"
+class="avatar"
+src="https://placehold.co/200x200/087f5b/ffffff?text=ARIF">
+
+<div class="name">
+<h1 id="showName">Mechanic Arif</h1>
+<p id="showTitle">Heavy Equipment & Truck Mechanic</p>
+</div>
+
+</div>
+</section>
+
+<div class="content">
+
+<div class="card">
+<h2>About Me</h2>
+<p id="showAbout">
+Welcome to my official website.
+Heavy Equipment & Truck Mechanic.
+Follow my social media for updates.
+</p>
 </div>
 
 <div class="card">
-<h3>About Me</h3>
-<p class="muted">Welcome to my official website. I am Ariful Islam, a Heavy Equipment and Truck Mechanic. I share mechanical knowledge, repair experience, machine maintenance and technical information.</p>
+<h2>My Location</h2>
+<p class="location" id="showLocation">
+📍 Saudi Arabia
+</p>
 </div>
 
-<div class="card hidden" id="loginBox">
-<h3>Admin Login</h3>
-<input id="adminEmail" type="email" placeholder="Email">
-<input id="adminPassword" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<button class="gray" onclick="toggleLogin()">Cancel</button>
-<p id="loginStatus" class="status"></p>
 </div>
 
-<div class="card hidden" id="adminPanel">
-<h3>Admin Dashboard</h3>
-<p class="muted">Manage your website</p>
-<label>Change Profile Name</label>
-<input id="nameInput" placeholder="Your name">
-<button onclick="saveName()">Save Name</button>
-<hr>
-<label>Change Profile Photo</label>
-<input id="profileInput" type="file" accept="image/*">
-<button onclick="changePhoto('profileInput','avatar')">Upload Profile Photo</button>
-<hr>
-<label>Change Cover Photo</label>
-<input id="coverInput" type="file" accept="image/*">
-<button onclick="changePhoto('coverInput','cover')">Upload Cover Photo</button>
-<hr>
-<h3>Create New Post</h3>
-<textarea id="postText" placeholder="Write your post..."></textarea>
-<label>Photo or Video</label>
-<input id="postFile" type="file" accept="image/*,video/*">
-<button onclick="publishPost()">Publish Post</button>
-<p id="adminStatus" class="status"></p>
-<hr>
-<button class="red" onclick="logout()">Logout</button>
+<div class="card" style="margin-top:20px">
+<h2>My Social Media</h2>
+<div class="social-list" id="socialLinks"></div>
 </div>
 
-<div class="card"><h3>Latest Posts</h3><p class="muted">Updates from Mechanic Arif</p></div>
-<div id="posts"></div>
+<div class="editor" id="editor">
 
-<div class="card">
-<h3>Contact</h3>
-<p class="muted">Saudi Arabia</p>
-<p class="muted">contractmechanicbd@gmail.com</p>
-<a href="https://wa.me/966597914647"><button>Contact on WhatsApp</button></a>
+<h2>Website Settings</h2>
+
+<div class="field">
+<label>Your Name</label>
+<input id="nameInput" placeholder="Mechanic Arif">
 </div>
-<footer>© 2026 Mechanic Arif. All Rights Reserved.</footer>
+
+<div class="field">
+<label>Your Profession</label>
+<input id="titleInput" placeholder="Heavy Equipment Mechanic">
 </div>
+
+<div class="field">
+<label>About Me</label>
+<input id="aboutInput" placeholder="Write about yourself">
+</div>
+
+<div class="field">
+<label>Profile Photo</label>
+<input type="file" id="profileInput" accept="image/*">
+</div>
+
+<div class="field">
+<label>Cover Photo</label>
+<input type="file" id="coverInput" accept="image/*">
+</div>
+
+<div class="field">
+<label>WhatsApp Number</label>
+<input id="whatsappInput" placeholder="+966597914647">
+</div>
+
+<div class="field">
+<label>Facebook Link</label>
+<input id="facebookInput" placeholder="https://facebook.com/">
+</div>
+
+<div class="field">
+<label>Instagram Link</label>
+<input id="instagramInput" placeholder="https://instagram.com/">
+</div>
+
+<div class="field">
+<label>YouTube Link</label>
+<input id="youtubeInput" placeholder="https://youtube.com/">
+</div>
+
+<div class="field">
+<label>TikTok Link</label>
+<input id="tiktokInput" placeholder="https://tiktok.com/">
+</div>
+
+<div class="field">
+<label>LinkedIn Link</label>
+<input id="linkedinInput" placeholder="https://linkedin.com/">
+</div>
+
+<div class="field">
+<label>Other Website</label>
+<input id="websiteInput" placeholder="https://example.com">
+</div>
+
+<div class="field">
+<label>My Location</label>
+<input id="locationInput" placeholder="Jeddah, Saudi Arabia">
+</div>
+
+<button type="button" onclick="getLocation()">
+Use Current GPS Location
+</button>
+
+<br><br>
+
+<button class="save" onclick="saveSettings()">
+Save Changes
+</button>
+
+<button class="close" onclick="closeEditor()">
+Close
+</button>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Mechanic Arif. All Rights Reserved.
+</footer>
 
 <script>
-const ADMIN_EMAIL="contractmechanicbd@gmail.com";
-let admin=false;MechanicArif$1
-let posts=JSON.parse(localStorage.getItem("ma_posts")||"[]");
-let settings=JSON.parse(localStorage.getItem("ma_settings")||"{}");
 
-function saveData(){
- try{
- localStorage.setItem("ma_posts",JSON.stringify(posts));
- localStorage.setItem("ma_settings",JSON.stringify(settings));
- }catch(e){alert("Storage is full. Please use smaller photos or videos.");}
+let settings={
+name:"Mechanic Arif",
+title:"Heavy Equipment & Truck Mechanic",
+about:"Welcome to my official website. Heavy Equipment & Truck Mechanic.",
+whatsapp:"",
+facebook:"",
+instagram:"",
+youtube:"",
+tiktok:"",
+linkedin:"",
+website:"",
+location:"Saudi Arabia",
+profile:"",
+cover:""
+};
+
+function openEditor(){
+document.getElementById("editor").style.display="block";
+
+nameInput.value=settings.name;
+titleInput.value=settings.title;
+aboutInput.value=settings.about;
+whatsappInput.value=settings.whatsapp;
+facebookInput.value=settings.facebook;
+instagramInput.value=settings.instagram;
+youtubeInput.value=settings.youtube;
+tiktokInput.value=settings.tiktok;
+linkedinInput.value=settings.linkedin;
+websiteInput.value=settings.website;
+locationInput.value=settings.location;
 }
-function toggleLogin(){
- document.getElementById("loginBox").classList.toggle("hidden");
+
+function closeEditor(){
+document.getElementById("editor").style.display="none";
 }
-function login(){
- let email=document.getElementById("adminEmail").value.trim();
- let password=document.getElementById("adminPassword").value;
- if(email===ADMIN_EMAIL && password==="Arif@2026"){
- admin=true;
- document.getElementById("loginBox").classList.add("hidden");
- document.getElementById("adminPanel").classList.remove("hidden");
- document.getElementById("nameInput").value=document.getElementById("profileName").textContent;
- renderPosts();
- }else{
- document.getElementById("loginStatus").textContent="Incorrect email or password.";
- }
+
+function readImage(input,key){
+return new Promise(resolve=>{
+if(!input.files[0])return resolve(settings[key]);
+
+let reader=new FileReader();
+reader.onload=()=>{
+resolve(reader.result);
+};
+reader.readAsDataURL(input.files[0]);
+});
 }
-function logout(){
- admin=false;
- document.getElementById("adminPanel").classList.add("hidden");
- renderPosts();
+
+async function saveSettings(){
+
+settings.name=nameInput.value;
+settings.title=titleInput.value;
+settings.about=aboutInput.value;
+settings.whatsapp=whatsappInput.value;
+settings.facebook=facebookInput.value;
+settings.instagram=instagramInput.value;
+settings.youtube=youtubeInput.value;
+settings.tiktok=tiktokInput.value;
+settings.linkedin=linkedinInput.value;
+settings.website=websiteInput.value;
+settings.location=locationInput.value;
+
+settings.profile=await readImage(profileInput,"profile");
+settings.cover=await readImage(coverInput,"cover");
+
+try{
+localStorage.setItem(
+"mechanicArifSettings",
+JSON.stringify(settings)
+);
+}catch(error){
+alert("Storage full. Please use smaller photos.");
+return;
 }
-function saveName(){
- let name=document.getElementById("nameInput").value.trim();
- if(!name)return;
- settings.name=name;
- document.getElementById("profileName").textContent=name;
- saveData();
- document.getElementById("adminStatus").textContent="Name saved.";
+
+renderWebsite();
+alert("Settings Saved Successfully!");
 }
-function readFile(file){
- return new Promise((resolve,reject)=>{
- let reader=new FileReader();
- reader.onload=()=>resolve(reader.result);
- reader.onerror=reject;
- reader.readAsDataURL(file);
- });
+
+function renderWebsite(){
+
+showName.textContent=settings.name;
+showTitle.textContent=settings.title;
+showAbout.textContent=settings.about;
+showLocation.textContent="📍 "+settings.location;
+
+if(settings.profile)
+profilePhoto.src=settings.profile;
+
+if(settings.cover)
+coverPhoto.src=settings.cover;
+
+let links=[
+["WhatsApp",settings.whatsapp?
+"https://wa.me/"+settings.whatsapp.replace(/\D/g,""):""],
+["Facebook",settings.facebook],
+["Instagram",settings.instagram],
+["YouTube",settings.youtube],
+["TikTok",settings.tiktok],
+["LinkedIn",settings.linkedin],
+["Website",settings.website]
+];
+
+socialLinks.innerHTML="";
+
+links.forEach(item=>{
+if(!item[1])return;
+
+let a=document.createElement("a");
+a.textContent=item[0];
+a.href=item[1];
+a.target="_blank";
+a.rel="noopener";
+socialLinks.appendChild(a);
+});
+
 }
-async function changePhoto(inputId,targetId){
- let file=document.getElementById(inputId).files[0];
- if(!file)return alert("Please select an image.");
- if(!file.type.startsWith("image/"))return alert("Select an image file.");
- let url=await readFile(file);
- settings[targetId]=url;
- applySettings();
- saveData();
- document.getElementById("adminStatus").textContent="Photo updated.";
+
+function getLocation(){
+
+if(!navigator.geolocation){
+alert("GPS is not supported.");
+return;
 }
-function applySettings(){
- if(settings.name)document.getElementById("profileName").textContent=settings.name;
- if(settings.avatar){
- document.getElementById("avatar").style.backgroundImage=`url("${settings.avatar}")`;
- document.getElementById("avatar").textContent="";
- }
- if(settings.cover){
- document.getElementById("cover").style.backgroundImage=`url("${settings.cover}")`;
- document.querySelector("#cover h1").style.display="none";
- }
+
+navigator.geolocation.getCurrentPosition(
+position=>{
+
+let lat=position.coords.latitude;
+let lon=position.coords.longitude;
+
+locationInput.value=
+lat+", "+lon;
+
+alert("GPS Location Added. Press Save Changes.");
+
+},
+()=>{
+alert("Please allow location permission.");
 }
-async function publishPost(){
- let content=document.getElementById("postText").value.trim();
- let file=document.getElementById("postFile").files[0];
- if(!content&&!file)return alert("Write something or select a photo/video.");
- let media="";
- let type="";
- if(file){
- if(!file.type.startsWith("image/")&&!file.type.startsWith("video/"))return alert("Choose an image or video.");
- media=await readFile(file);
- type=file.type.startsWith("video/")?"video":"image";
- }
- posts.unshift({id:Date.now(),content,media,type,date:new Date().toLocaleString()});
- saveData();
- document.getElementById("postText").value="";
- document.getElementById("postFile").value="";
- document.getElementById("adminStatus").textContent="Post published.";
- renderPosts();
+);
+
 }
-function editPost(id){
- let p=posts.find(x=>x.id===id);
- let text=prompt("Edit your post:",p.content);
- if(text===null)return;
- p.content=text;
- saveData();
- renderPosts();
+
+try{
+let saved=localStorage.getItem("mechanicArifSettings");
+if(saved){
+settings={...settings,...JSON.parse(saved)};
 }
-function deletePost(id){
- if(!confirm("Delete this post?"))return;
- posts=posts.filter(p=>p.id!==id);
- saveData();
- renderPosts();
-}
-function renderPosts(){
- let area=document.getElementById("posts");
- if(!posts.length){area.innerHTML='<div class="card muted">No posts yet.</div>';return;}
- area.innerHTML=posts.map(p=>{
- let media="";
- if(p.media&&p.type==="image")media=`<img class="media" src="${p.media}">`;
- if(p.media&&p.type==="video")media=`<video class="media" src="${p.media}" controls playsinline></video>`;
- return `<article class="post">
- <div class="posthead"><div class="mini">🇧🇩</div><div><b>Mechanic Arif</b><small>${p.date}</small></div></div>
- <div class="postcontent">${escapeText(p.content)}</div>${media}
- ${admin?`<div class="postactions"><button class="gray" onclick="editPost(${p.id})">Edit</button><button class="red" onclick="deletePost(${p.id})">Delete</button></div>`:""}
- </article>`;
- }).join("");
-}
-function escapeText(s){
- return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-applySettings();
-renderPosts();
+}catch(e){}
+
+renderWebsite();
+
 </script>
+
 </body>
 </html>
